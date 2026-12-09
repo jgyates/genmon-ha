@@ -119,9 +119,13 @@ class GenmonBinarySensor(GenmonEntity, BinarySensorEntity):
                 return numeric > self._payload_on_gt
             return False
 
-        # payload_on as list: ON if value matches any in the list
+        # payload_on as list: ON if the value contains any entry, ignoring
+        # case, as genmon's MQTT add-on (genhomeassistant) matches. An exact
+        # match misses the Evolution's "Running in Warning" and "Running in
+        # Alarm", so Generator Running read OFF while the engine ran.
         if isinstance(self._payload_on, list):
-            return raw_str in self._payload_on
+            lowered = raw_str.lower()
+            return any(str(on).lower() in lowered for on in self._payload_on)
 
         # payload_on as string: exact match
         if isinstance(self._payload_on, str):
