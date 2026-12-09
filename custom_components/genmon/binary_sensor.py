@@ -129,14 +129,7 @@ class GenmonBinarySensor(GenmonEntity, BinarySensorEntity):
 
         # payload_on as string: exact match
         if isinstance(self._payload_on, str):
-            if self._payload_off_invert:
-                # ON = matches payload_on, OFF = everything else
-                return raw_str == self._payload_on
             return raw_str == self._payload_on
-
-        # If payload_off_invert is set with list payload_on
-        if self._payload_off_invert and isinstance(self._payload_on, list):
-            return raw_str in self._payload_on
 
         return None
 

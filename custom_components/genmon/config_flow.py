@@ -20,7 +20,6 @@ from .const import (
     CONF_USE_SSL,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_USE_SSL,
     DOMAIN,
 )
 
