@@ -93,6 +93,35 @@ async def test_binary_sensor_follows_state(
 
 
 @pytest.mark.parametrize(
+    ("engine_state", "expected"),
+    [
+        # Evolution states that carry a warning or alarm (generac_evolution.py)
+        ("Running in Warning", STATE_ON),
+        ("Running in Alarm", STATE_ON),
+        ("Running - Warm Up", STATE_ON),
+        ("Running Remote Transfer", STATE_ON),
+        ("Running Manual", STATE_ON),
+        ("Exercising", STATE_ON),
+        ("Off - Ready", STATE_OFF),
+        ("Stopped in Alarm", STATE_OFF),
+        ("Cooling Down", STATE_OFF),
+    ],
+)
+async def test_generator_running_matches_engine_state_variants(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_api: FakeGenmonApi,
+    engine_state: str,
+    expected: str,
+) -> None:
+    """A payload_on list matches the way genmon's MQTT add-on does: contained, any case."""
+    running = entity_id(hass, init_integration, "binary_sensor", "generator_running")
+    mock_api.state["Status"]["Engine"]["Engine State"] = engine_state
+    await push_state(hass, mock_api, mock_api.state)
+    assert hass.states.get(running).state == expected
+
+
+@pytest.mark.parametrize(
     ("platform", "key"),
     [
         ("sensor", "battery_voltage"),
