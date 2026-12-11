@@ -132,6 +132,12 @@ The **Genmon Software** update entity reports when the Genmon service has a newe
 
 This uses Genmon’s own software update check. Keep that check enabled in Genmon and leave **Include Monitor Stats** enabled in genhalink so Home Assistant can read the available version.
 
+### Generator Alarm Notifications
+
+An active controller alarm appears automatically under **Notifications** (the bell in the Home Assistant sidebar). The notification names the generator and shows the message reported by its controller. Each generator has one notification, which updates when the message changes and disappears when Genmon reports that the alarm has cleared.
+
+Routine updates from Genmon respect manual dismissal. Home Assistant posts again if the alarm message changes or a new alarm occurs. If Home Assistant loses its connection to Genmon, it keeps the current notification until it receives fresh alarm status.
+
 ### Controls
 | Entity | Type | Description |
 |--------|------|-------------|
