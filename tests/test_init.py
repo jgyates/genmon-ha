@@ -37,7 +37,7 @@ def expected_unique_ids(entry: MockConfigEntry, api: FakeGenmonApi) -> set[tuple
         # genmon reports it in gui_status, not where genhalink looks
         "EnhancedExerciseMode": enhanced_exercise_mode(api.state),
     }
-    ids = set()
+    ids = {("update", f"{entry.entry_id}_genmon_software")}
     for key in PLATFORM_KEYS:
         for defn in entities.get(key, []):
             if should_add_entity(defn, controller, capabilities):
