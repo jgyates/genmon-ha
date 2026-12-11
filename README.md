@@ -126,6 +126,34 @@ Which data genhalink sends to Home Assistant is set in genmon, under Add-Ons →
 | Switch in Auto | Transfer switch in auto mode |
 | Update Available | Genmon update available |
 
+### Generator Alarms
+
+Use Home Assistant's [Alert integration](https://www.home-assistant.io/integrations/alert/) to show an alert when the **Alarm Active** binary sensor turns on. The notification includes the controller's current alarm message when available.
+
+Find your generator's **Alarm Active** entity ID under **Settings → Devices & Services → Entities**. Add this example to `configuration.yaml` and replace both occurrences of `binary_sensor.generator_alarm_active` with that entity ID. If you already have an `alert:` section, add the `generator_alarm` entry under it. Keep your existing `notify:` configuration if present.
+
+```yaml
+notify:
+
+alert:
+  generator_alarm:
+    name: Generator Alarm
+    entity_id: binary_sensor.generator_alarm_active
+    state: "on"
+    title: Generator Alarm
+    message: >-
+      {{ state_attr('binary_sensor.generator_alarm_active', 'alarm_message')
+         or 'The generator controller reports an active alarm.' }}
+    repeat: 30
+    can_acknowledge: true
+    notifiers:
+      - persistent_notification
+    data:
+      notification_id: generator_alarm
+```
+
+After restarting Home Assistant, `alert.generator_alarm` sends a notification immediately and repeats every 30 minutes while the alarm is active and unacknowledged. The notification appears in Home Assistant's Notifications panel. Acknowledging the alert stops reminders for that occurrence. Dismiss the notification from the panel when you're done with it. For multiple generators, use a separate alert name, entity ID, and notification ID for each.
+
 ### Controls
 | Entity | Type | Description |
 |--------|------|-------------|

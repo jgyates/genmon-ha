@@ -89,12 +89,21 @@ class GenmonBinarySensor(GenmonEntity, BinarySensorEntity):
 
     @callback
     def _handle_coordinator_update(self) -> None:
-        """Write HA state only when is_on or availability changes."""
-        new_val = (self.available, self.is_on)
+        """Write HA state when the state, availability, or alarm message changes."""
+        new_val = (self.available, self.is_on, self.extra_state_attributes)
         if self._last_written is not _UNSET and new_val == self._last_written:
             return
         self._last_written = new_val
         self.async_write_ha_state()
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        """Expose the controller's current alarm message on the alarm sensor."""
+        if self._entity_key == "alarm_active" and self.available:
+            raw = self._get_raw_value()
+            if isinstance(raw, str) and (message := raw.strip()):
+                return {"alarm_message": message}
+        return None
 
     @property
     def is_on(self) -> bool | None:
