@@ -126,6 +126,12 @@ Which data genhalink sends to Home Assistant is set in genmon, under Add-Ons →
 | Switch in Auto | Transfer switch in auto mode |
 | Update Available | Genmon update available |
 
+### Software Update
+
+The **Genmon Software** update entity reports when the Genmon service has a newer version available in Home Assistant under **Settings → System → Updates**. It shows the installed and available versions and links to the Genmon changelog. Install the update from the Genmon web interface.
+
+This uses Genmon’s own software update check. Keep that check enabled in Genmon and leave **Include Monitor Stats** enabled in genhalink so Home Assistant can read the available version.
+
 ### Controls
 | Entity | Type | Description |
 |--------|------|-------------|

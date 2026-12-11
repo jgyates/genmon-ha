@@ -9,6 +9,7 @@ PLATFORMS = [
     "switch",
     "select",
     "number",
+    "update",
 ]
 
 # Config flow
