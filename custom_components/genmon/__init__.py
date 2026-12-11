@@ -155,7 +155,8 @@ def _async_cleanup_stale_entities(
     prefix = f"{entry.entry_id}_"
     for reg_entry in er.async_entries_for_config_entry(registry, entry.entry_id):
         key = (reg_entry.domain, reg_entry.unique_id)
-        if key in valid_ids:
+        # The update entity is created locally and never listed by genhalink.
+        if reg_entry.domain == "update" or key in valid_ids:
             continue
         since = missing.setdefault(key, now)
         if now - since < STALE_AFTER:

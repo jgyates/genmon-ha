@@ -84,12 +84,12 @@ class GenmonEntity(CoordinatorEntity[GenmonCoordinator]):
     def available(self) -> bool:
         return self.coordinator.last_update_success and self.coordinator.data is not None
 
-    def _get_raw_value(self) -> Any | None:
+    def _get_raw_value(self, path: str | None = None) -> Any | None:
         """Look up this entity's value from coordinator data."""
         if self.coordinator.data is None:
             return None
         # entity_key can be a path like "Status/Engine/Battery Voltage"
-        parts = self._entity_key.split(PATH_SEP)
+        parts = (path if path is not None else self._entity_key).split(PATH_SEP)
         data = self.coordinator.data
         for part in parts:
             if isinstance(data, dict):
