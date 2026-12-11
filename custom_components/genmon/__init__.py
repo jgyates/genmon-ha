@@ -16,7 +16,7 @@ from .const import DOMAIN, PLATFORMS
 from .coordinator import GenmonCoordinator
 from .entity import should_add_entity
 from .notifications import (
-    async_dismiss_alarm_notification,
+    async_remove_alarm_notification,
     async_track_alarm_notifications,
 )
 
@@ -59,7 +59,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: GenmonConfigEntry) -> bo
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    entry.async_on_unload(async_track_alarm_notifications(hass, entry, coordinator))
+    await async_track_alarm_notifications(hass, entry, coordinator)
 
     async def _refresh_entities(_now: Any) -> None:
         await async_refresh_entities(hass, entry, coordinator, time.monotonic())
@@ -188,7 +188,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: GenmonConfigEntry) -> b
 
 async def async_remove_entry(hass: HomeAssistant, entry: GenmonConfigEntry) -> None:
     """Dismiss the alarm notification when its generator is removed."""
-    async_dismiss_alarm_notification(hass, entry)
+    await async_remove_alarm_notification(hass, entry)
 
 
 async def _async_update_options(hass: HomeAssistant, entry: GenmonConfigEntry) -> None:
