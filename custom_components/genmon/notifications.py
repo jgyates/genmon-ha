@@ -72,7 +72,7 @@ async def async_track_notification(
     kind: str,
     title: str,
     get_notification: Callable[[], GenmonNotification | None],
-) -> tuple[Callable[[], None], Callable[[], None]]:
+) -> tuple[Callable[[str | None], None], Callable[[], None]]:
     """Track the notification and return callbacks to refresh and stop tracking."""
     hass = coordinator.hass
     entry = coordinator.config_entry
@@ -97,8 +97,11 @@ async def async_track_notification(
             storage.async_save(dismissed)
 
     @callback
-    def _async_update_notification() -> None:
+    def _async_update_notification(cleared_skip: str | None = None) -> None:
         nonlocal last_notification
+        if cleared_skip is not None and dismissed.get(entry.entry_id) == cleared_skip:
+            del dismissed[entry.entry_id]
+            storage.async_save(dismissed)
         if not coordinator.last_update_success or not coordinator.data:
             return
 

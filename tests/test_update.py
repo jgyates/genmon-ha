@@ -183,6 +183,39 @@ async def test_skipped_version_dismisses_update_notification(
     assert "2.0.6 is available" in genmon_notifications(hass)[notification_id]["message"]
 
 
+async def test_clearing_skip_restores_update_notification(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_api: FakeGenmonApi,
+    hass_storage: dict,
+) -> None:
+    """Clearing the skip removes the dismissal and restores the same notice."""
+    entry_id = init_integration.entry_id
+    notification_id = f"genmon_{entry_id}_update"
+    update_entity = entity_id(hass, init_integration, "update", "genmon_software")
+    stats = mock_api.state["Monitor"]["Generator Monitor Stats"]
+    stats.update({"Update Available": "Yes", "Update Version": "2.0.5"})
+    mock_api.state["gui_status"]["UpdateAvailable"] = True
+    await push_state(hass, mock_api, mock_api.state)
+
+    await hass.services.async_call(
+        "update", "skip", {"entity_id": update_entity}, blocking=True
+    )
+    await hass.async_block_till_done()
+    assert notification_id not in genmon_notifications(hass)
+
+    await hass.services.async_call(
+        "update", "clear_skipped", {"entity_id": update_entity}, blocking=True
+    )
+    await hass.async_block_till_done()
+    assert hass.states.get(update_entity).state == STATE_ON
+    assert "2.0.5 is available" in genmon_notifications(hass)[notification_id]["message"]
+
+    hass.bus.async_fire(EVENT_HOMEASSISTANT_FINAL_WRITE)
+    await hass.async_block_till_done()
+    assert hass_storage["genmon.update_dismissals"]["data"] == {}
+
+
 async def test_disabled_update_entity_suppresses_notifications(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,

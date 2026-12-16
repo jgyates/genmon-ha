@@ -54,8 +54,11 @@ class GenmonUpdateEntity(GenmonEntity, UpdateEntity):
             old_state = event.data["old_state"]
             new_state = event.data["new_state"]
             old_skipped = old_state.attributes.get(ATTR_SKIPPED_VERSION) if old_state else None
-            if new_state and new_state.attributes.get(ATTR_SKIPPED_VERSION) != old_skipped:
-                refresh()
+            if new_state is None:
+                return
+            new_skipped = new_state.attributes.get(ATTR_SKIPPED_VERSION)
+            if new_skipped != old_skipped:
+                refresh(old_skipped if new_skipped is None else None)
 
         unsubscribe_skip = async_track_state_change_event(
             self.hass, [self.entity_id], _async_skip_changed
