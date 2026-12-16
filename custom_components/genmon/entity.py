@@ -3,12 +3,33 @@ from __future__ import annotations
 
 import re
 from typing import Any
+from urllib.parse import urlsplit
 
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, PATH_SEP, UNIT_STRIP_PATTERNS
 from .coordinator import GenmonCoordinator
+
+
+def web_interface_url(host: str, info: dict[str, Any]) -> str:
+    """Return the link to genmon's web interface.
+
+    genhalink sends the User URL set in genmon (WebURL) and the port the web
+    interface uses (WebPort, WebHTTPS); older versions send neither, and
+    genmon's default port 8000 is used.
+    """
+    url = info.get("WebURL")
+    if isinstance(url, str):
+        parts = urlsplit(url.strip())
+        if parts.scheme in ("http", "https") and parts.netloc:
+            return url.strip()
+
+    port = info.get("WebPort")
+    if isinstance(port, int) and not isinstance(port, bool) and 0 < port < 65536:
+        scheme = "https" if info.get("WebHTTPS") is True else "http"
+        return f"{scheme}://{host}:{port}"
+    return f"http://{host}:8000"
 
 
 def should_add_entity(defn: dict, controller_type: str | None, capabilities: dict | None = None) -> bool:
@@ -75,8 +96,8 @@ class GenmonEntity(CoordinatorEntity[GenmonCoordinator]):
             manufacturer="Generac",
             model=controller if controller else model,
             sw_version=fw,
-            configuration_url=(
-                f"http://{self.coordinator.config_entry.data.get('host', '')}:8000"
+            configuration_url=web_interface_url(
+                self.coordinator.config_entry.data.get("host", ""), info
             ),
         )
 

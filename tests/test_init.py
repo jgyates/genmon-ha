@@ -9,14 +9,20 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from custom_components.genmon import controller_buttons as cb
 from custom_components.genmon.const import DOMAIN
-from custom_components.genmon.entity import should_add_entity
+from custom_components.genmon.entity import should_add_entity, web_interface_url
 from custom_components.genmon.exercise import enhanced_exercise_mode
 
-from .conftest import CAPTURES, FakeGenmonApi, GenmonAuthError, GenmonConnectionError
+from .conftest import (
+    CAPTURES,
+    HOST,
+    FakeGenmonApi,
+    GenmonAuthError,
+    GenmonConnectionError,
+)
 
 PLATFORM_KEYS = {
     "sensors": "sensor",
@@ -82,6 +88,45 @@ async def test_setup_creates_entities(
         state = hass.states.get(reg_entry.entity_id)
         assert state is not None, reg_entry.entity_id
         assert state.state != STATE_UNAVAILABLE, reg_entry.entity_id
+
+
+@pytest.mark.parametrize(
+    ("info", "expected"),
+    [
+        # genhalink before the web interface was sent
+        ({}, "http://192.0.2.10:8000"),
+        ({"WebHTTPS": False, "WebPort": 8182}, "http://192.0.2.10:8182"),
+        ({"WebHTTPS": True, "WebPort": 8443}, "https://192.0.2.10:8443"),
+        (
+            {"WebHTTPS": False, "WebPort": 8000, "WebURL": " https://genmon.example.com/ "},
+            "https://genmon.example.com/",
+        ),
+        # a User URL Home Assistant would refuse as a device link is ignored
+        ({"WebPort": 8182, "WebURL": "genmon.example.com"}, "http://192.0.2.10:8182"),
+        ({"WebPort": 8182, "WebURL": "ftp://genmon.example.com"}, "http://192.0.2.10:8182"),
+        # ports that are not ports
+        ({"WebPort": "8182"}, "http://192.0.2.10:8000"),
+        ({"WebPort": True}, "http://192.0.2.10:8000"),
+        ({"WebPort": 0}, "http://192.0.2.10:8000"),
+        ({"WebPort": 70000}, "http://192.0.2.10:8000"),
+    ],
+)
+def test_web_interface_url(info: dict, expected: str) -> None:
+    """The device link uses what genhalink reports about genmon's web interface."""
+    assert web_interface_url("192.0.2.10", info) == expected
+
+
+async def test_device_links_to_web_interface(
+    hass: HomeAssistant, config_entry: MockConfigEntry, mock_api: FakeGenmonApi
+) -> None:
+    """The device's Visit link goes to the port genmon's web interface uses."""
+    mock_api.info.update({"WebHTTPS": True, "WebPort": 8443})
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), config_entry.entry_id)
+    assert devices
+    assert {d.configuration_url for d in devices} == {f"https://{HOST}:8443"}
 
 
 async def test_unload(hass: HomeAssistant, init_integration: MockConfigEntry, mock_api) -> None:
