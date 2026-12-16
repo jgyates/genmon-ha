@@ -3,15 +3,21 @@ from __future__ import annotations
 
 from awesomeversion import AwesomeVersionCompareException
 
-from homeassistant.components.update import UpdateEntity
-from homeassistant.core import HomeAssistant
+from homeassistant.components.update import ATTR_SKIPPED_VERSION, UpdateEntity
+from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.event import async_track_state_change_event
 
 from . import GenmonConfigEntry
 from .const import DOMAIN
 from .coordinator import GenmonCoordinator
 from .entity import GenmonEntity
-from .notifications import CLEARED, GenmonNotification, async_track_notification
+from .notifications import (
+    CLEARED,
+    GenmonNotification,
+    async_dismiss_notification,
+    async_track_notification,
+)
 
 MONITOR_STATS = "Monitor/Generator Monitor Stats"
 CHANGELOG_URL = "https://github.com/jgyates/genmon/blob/master/changelog.md"
@@ -24,11 +30,7 @@ async def async_setup_entry(
 ) -> None:
     """Add a software update entity for this Genmon instance."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    entity = GenmonUpdateEntity(coordinator)
-    async_add_entities([entity])
-    await async_track_notification(
-        coordinator, "update", "Genmon Software Update", entity.update_notification
-    )
+    async_add_entities([GenmonUpdateEntity(coordinator)])
 
 
 class GenmonUpdateEntity(GenmonEntity, UpdateEntity):
@@ -39,6 +41,33 @@ class GenmonUpdateEntity(GenmonEntity, UpdateEntity):
 
     def __init__(self, coordinator: GenmonCoordinator) -> None:
         super().__init__(coordinator, "genmon_software", "Genmon Software")
+
+    async def async_added_to_hass(self) -> None:
+        """Track notifications while the update entity is enabled."""
+        await super().async_added_to_hass()
+        refresh, stop_tracking = await async_track_notification(
+            self.coordinator, "update", "Genmon Software Update", self._update_notification
+        )
+
+        @callback
+        def _async_skip_changed(event: Event[EventStateChangedData]) -> None:
+            old_state = event.data["old_state"]
+            new_state = event.data["new_state"]
+            old_skipped = old_state.attributes.get(ATTR_SKIPPED_VERSION) if old_state else None
+            if new_state and new_state.attributes.get(ATTR_SKIPPED_VERSION) != old_skipped:
+                refresh()
+
+        unsubscribe_skip = async_track_state_change_event(
+            self.hass, [self.entity_id], _async_skip_changed
+        )
+
+        @callback
+        def _async_stop_notifications() -> None:
+            unsubscribe_skip()
+            stop_tracking()
+            async_dismiss_notification(self.hass, self.coordinator.config_entry, "update")
+
+        self.async_on_remove(_async_stop_notifications)
 
     @property
     def installed_version(self) -> str | None:
@@ -75,17 +104,21 @@ class GenmonUpdateEntity(GenmonEntity, UpdateEntity):
             return monitor_flag == "Yes"
         return None
 
-    def update_notification(self) -> GenmonNotification | None:
+    def _update_notification(self) -> GenmonNotification | None:
         """Describe the currently offered update for the Notifications bell."""
         installed = self.installed_version
         latest = self.latest_version
+        skipped = (self.state_attributes or {}).get(ATTR_SKIPPED_VERSION)
+        if skipped and (latest == skipped or (latest is None and self._update_available is True)):
+            return GenmonNotification(skipped, "", skipped=True)
+
         web_url = self.device_info["configuration_url"]
         if latest is None or installed is None:
             if self._update_available is True:
                 return GenmonNotification(
                     f"pending:{installed or ''}",
                     "A Genmon software update is available. See the available version and "
-                    f"install it in the [GenMon web interface]({web_url}). "
+                    f"install it in the [Genmon web interface]({web_url}). "
                     f"[Changelog]({CHANGELOG_URL})",
                 )
             if self._update_available is False:
@@ -104,6 +137,6 @@ class GenmonUpdateEntity(GenmonEntity, UpdateEntity):
         return GenmonNotification(
             latest,
             f"Genmon {latest} is available. Installed version is {installed}. "
-            f"Install the update in the [GenMon web interface]({web_url}). "
+            f"Install the update in the [Genmon web interface]({web_url}). "
             f"[Changelog]({CHANGELOG_URL})",
         )

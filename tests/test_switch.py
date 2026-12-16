@@ -9,8 +9,7 @@ from homeassistant.core import HomeAssistant
 
 from custom_components.genmon.exercise import quiet_mode_from_state
 
-from .conftest import FakeGenmonApi
-from .test_sensor import entity_id, push_state
+from .conftest import FakeGenmonApi, entity_id, push_state
 
 OLD_PATH = "Maintenance/Exercise/Quiet Mode"  # genmon never reported this path
 NEW_PATH = "gui_status/ExerciseInfo/QuietMode"

@@ -21,12 +21,14 @@ import json
 from collections.abc import Awaitable, Callable, Generator
 from pathlib import Path
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from homeassistant.components.persistent_notification import websocket_get_notifications
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 
 from custom_components.genmon.api import (
     GenmonAuthError,
@@ -182,6 +184,40 @@ async def init_integration(
     return config_entry
 
 
+def entity_id(hass: HomeAssistant, entry: MockConfigEntry, platform: str, key: str) -> str:
+    """The entity_id of the entity genmon defines as `key`."""
+    eid = er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{entry.entry_id}_{key}")
+    assert eid, f"no {platform} for {key}"
+    return eid
+
+
+async def push_state(hass: HomeAssistant, api: FakeGenmonApi, state: dict) -> None:
+    """Send a genhalink state_update over the WebSocket."""
+    await api.push({"type": "state_update", "state": copy.deepcopy(state)})
+    await hass.async_block_till_done()
+
+
+async def poll(hass: HomeAssistant, entry: MockConfigEntry) -> None:
+    """Run one coordinator poll."""
+    await hass.data[DOMAIN][entry.entry_id].async_refresh()
+    await hass.async_block_till_done()
+
+
+def genmon_notifications(hass: HomeAssistant) -> dict:
+    """Read Genmon notices through Home Assistant's frontend API."""
+    connection = Mock()
+    websocket_get_notifications(
+        hass, connection, {"id": 1, "type": "persistent_notification/get"}
+    )
+    response = connection.send_message.call_args.args[0]
+    assert response["success"]
+    return {
+        item["notification_id"]: item
+        for item in response["result"]
+        if item["notification_id"].startswith("genmon_")
+    }
+
+
 __all__ = [
     "API_KEY",
     "CAPTURES",
@@ -192,5 +228,9 @@ __all__ = [
     "GenmonConnectionError",
     "HOST",
     "PORT",
+    "entity_id",
+    "genmon_notifications",
     "load_capture",
+    "poll",
+    "push_state",
 ]

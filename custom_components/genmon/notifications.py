@@ -18,6 +18,7 @@ class GenmonNotification(NamedTuple):
 
     key: str
     message: str
+    skipped: bool = False
 
 
 CLEARED = GenmonNotification("", "")
@@ -50,10 +51,16 @@ def _dismissal_storage(hass: HomeAssistant, kind: str) -> _DismissalStorage:
     return hass.data[storage_key]
 
 
+@callback
+def async_dismiss_notification(hass: HomeAssistant, entry: ConfigEntry, kind: str) -> None:
+    """Remove an entry's notification from the bell."""
+    persistent_notification.async_dismiss(hass, f"{DOMAIN}_{entry.entry_id}_{kind}")
+
+
 async def async_remove_notifications(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Remove notifications and saved dismissals for a deleted generator."""
     for kind in ("alarm", "update"):
-        persistent_notification.async_dismiss(hass, f"{DOMAIN}_{entry.entry_id}_{kind}")
+        async_dismiss_notification(hass, entry, kind)
         storage = _dismissal_storage(hass, kind)
         dismissed = await storage.async_load()
         if dismissed.pop(entry.entry_id, None) is not None:
@@ -65,8 +72,8 @@ async def async_track_notification(
     kind: str,
     title: str,
     get_notification: Callable[[], GenmonNotification | None],
-) -> None:
-    """Refresh the notification on coordinator updates. None means unknown."""
+) -> tuple[Callable[[], None], Callable[[], None]]:
+    """Track the notification and return callbacks to refresh and stop tracking."""
     hass = coordinator.hass
     entry = coordinator.config_entry
     storage = _dismissal_storage(hass, kind)
@@ -100,6 +107,12 @@ async def async_track_notification(
             return
 
         last_notification = current
+        if current.skipped:
+            if dismissed.get(entry.entry_id) != current.key:
+                dismissed[entry.entry_id] = current.key
+                storage.async_save(dismissed)
+            persistent_notification.async_dismiss(hass, notification_id)
+            return
         if current.key and current.key == dismissed.get(entry.entry_id):
             return
         if dismissed.pop(entry.entry_id, None) is not None:
@@ -115,11 +128,18 @@ async def async_track_notification(
                 notification_id=notification_id,
             )
 
-    entry.async_on_unload(
-        persistent_notification.async_register_callback(hass, _async_notification_updated)
+    unsubscribe_notification = persistent_notification.async_register_callback(
+        hass, _async_notification_updated
     )
-    entry.async_on_unload(coordinator.async_add_listener(_async_update_notification))
+    unsubscribe_coordinator = coordinator.async_add_listener(_async_update_notification)
+
+    @callback
+    def _async_stop_tracking() -> None:
+        unsubscribe_coordinator()
+        unsubscribe_notification()
+
     _async_update_notification()
+    return _async_update_notification, _async_stop_tracking
 
 
 async def async_track_alarm_notifications(coordinator: GenmonCoordinator) -> None:
@@ -138,4 +158,7 @@ async def async_track_alarm_notifications(coordinator: GenmonCoordinator) -> Non
         alarm = message.strip()
         return GenmonNotification(alarm, alarm) if alarm else CLEARED
 
-    await async_track_notification(coordinator, "alarm", "Generator Alarm", _notification)
+    _, stop_tracking = await async_track_notification(
+        coordinator, "alarm", "Generator Alarm", _notification
+    )
+    coordinator.config_entry.async_on_unload(stop_tracking)

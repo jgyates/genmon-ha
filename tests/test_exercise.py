@@ -20,8 +20,7 @@ from custom_components.genmon.exercise import (
     schedule_from_state,
 )
 
-from .conftest import FakeGenmonApi
-from .test_sensor import entity_id
+from .conftest import FakeGenmonApi, entity_id
 
 
 # ---------------------------------------------------------------- parsing

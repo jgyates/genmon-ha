@@ -21,8 +21,7 @@ from custom_components.genmon import STALE_AFTER, _async_cleanup_stale_entities
 from custom_components.genmon import controller_buttons as cb
 from custom_components.genmon.const import DOMAIN
 
-from .conftest import FakeGenmonApi, load_capture
-from .test_sensor import entity_id
+from .conftest import FakeGenmonApi, entity_id, load_capture
 
 
 
