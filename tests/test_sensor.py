@@ -1,37 +1,13 @@
 """Sensor and binary sensor states."""
 from __future__ import annotations
 
-import copy
-
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
 
-from custom_components.genmon.const import DOMAIN
-
-from .conftest import FakeGenmonApi, GenmonConnectionError
-
-
-def entity_id(hass: HomeAssistant, entry: MockConfigEntry, platform: str, key: str) -> str:
-    """The entity_id of the entity genmon defines as `key`."""
-    eid = er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{entry.entry_id}_{key}")
-    assert eid, f"no {platform} for {key}"
-    return eid
-
-
-async def push_state(hass: HomeAssistant, api: FakeGenmonApi, state: dict) -> None:
-    """Send a genhalink state_update over the WebSocket."""
-    await api.push({"type": "state_update", "state": copy.deepcopy(state)})
-    await hass.async_block_till_done()
-
-
-async def poll(hass: HomeAssistant, entry: MockConfigEntry) -> None:
-    """Run one coordinator poll."""
-    await hass.data[DOMAIN][entry.entry_id].async_refresh()
-    await hass.async_block_till_done()
+from .conftest import FakeGenmonApi, GenmonConnectionError, entity_id, poll, push_state
 
 
 async def test_numeric_sensor_values(

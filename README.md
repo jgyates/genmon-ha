@@ -130,7 +130,9 @@ Which data genhalink sends to Home Assistant is set in genmon, under Add-Ons →
 
 The **Genmon Software** update entity reports when the Genmon service has a newer version available in Home Assistant under **Settings → System → Updates**. It shows the installed and available versions and links to the Genmon changelog. Install the update from the Genmon web interface.
 
-This uses Genmon’s own software update check. Keep that check enabled in Genmon and leave **Include Monitor Stats** enabled in genhalink so Home Assistant can read the available version.
+An available update also appears automatically under **Notifications** (the bell in the Home Assistant sidebar). Dismissing the notice or skipping the version keeps it hidden across restarts. The notification is removed when Genmon reports that the update is no longer available. Disable the **Genmon Software** entity to turn off update notifications.
+
+Keep Genmon’s own software update check enabled. With **Include Monitor Stats** enabled in genhalink, Home Assistant can show the available version. If Genmon only reports that an update exists, the bell shows a notification without a version number.
 
 ### Generator Alarm Notifications
 

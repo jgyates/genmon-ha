@@ -13,8 +13,7 @@ from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.genmon.const import CONF_BUTTON_PASSCODE, DOMAIN
 
-from .conftest import FakeGenmonApi, GenmonAuthError, GenmonConnectionError
-from .test_sensor import entity_id
+from .conftest import FakeGenmonApi, GenmonAuthError, GenmonConnectionError, entity_id
 
 # (platform, entity key, service, service data, command genmon gets) for the
 # liquid-cooled Evolution capture (it has every kind of control)
