@@ -1,3 +1,7 @@
 # Test requirements. pytest-homeassistant-custom-component pins the matching
 # Home Assistant version (0.13.375 = Home Assistant 2026.10.4, Python 3.14).
 pytest-homeassistant-custom-component==0.13.375
+# Home Assistant pins habluetooth in its package_constraints.txt, which pip
+# does not read: without this pip installs the newest, and 10.0 no longer has
+# habluetooth.util.recover_adapter that the test plugin patches
+habluetooth==7.1.2
