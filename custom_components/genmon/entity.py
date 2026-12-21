@@ -62,6 +62,37 @@ def should_add_entity(defn: dict, controller_type: str | None, capabilities: dic
     return True
 
 
+# words in the controller name genmon reports, and the controller's maker
+_MANUFACTURERS = (
+    (("evolution", "nexus", "h-100", "power zone", "g-panel", "generac"), "Generac"),
+    (("briggs",), "Briggs & Stratton"),
+    (("kohler", "rehlko"), "Kohler"),
+    (("cummins",), "Cummins"),
+    (("comap",), "ComAp"),
+    (("deepsea", "deep sea"), "Deep Sea Electronics"),
+    (("basler",), "Basler Electric"),
+    (("smartgen",), "SmartGen"),
+    (("mebay",), "MEBAY"),
+)
+
+
+def manufacturer_from_info(info: dict[str, Any]) -> str | None:
+    """Return the controller's maker from the controller name, or None.
+
+    genhalink does not send a manufacturer: genmon supports controllers from
+    several makers, so it is found from the controller name.
+    """
+    for key in ("controller", "Controller", "model", "Model"):
+        name = info.get(key)
+        if not isinstance(name, str):
+            continue
+        name = name.lower()
+        for words, manufacturer in _MANUFACTURERS:
+            if any(word in name for word in words):
+                return manufacturer
+    return None
+
+
 class GenmonEntity(CoordinatorEntity[GenmonCoordinator]):
     """Base class for all Genmon entities."""
 
@@ -93,7 +124,7 @@ class GenmonEntity(CoordinatorEntity[GenmonCoordinator]):
         return DeviceInfo(
             identifiers=identifiers,
             name=model if model else "Genmon Generator",
-            manufacturer="Generac",
+            manufacturer=manufacturer_from_info(info),
             model=controller if controller else model,
             sw_version=fw,
             configuration_url=web_interface_url(

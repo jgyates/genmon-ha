@@ -13,7 +13,11 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from custom_components.genmon import controller_buttons as cb
 from custom_components.genmon.const import DOMAIN
-from custom_components.genmon.entity import should_add_entity, web_interface_url
+from custom_components.genmon.entity import (
+    manufacturer_from_info,
+    should_add_entity,
+    web_interface_url,
+)
 from custom_components.genmon.exercise import enhanced_exercise_mode
 
 from .conftest import (
@@ -114,6 +118,35 @@ async def test_setup_creates_entities(
 def test_web_interface_url(info: dict, expected: str) -> None:
     """The device link uses what genhalink reports about genmon's web interface."""
     assert web_interface_url("192.0.2.10", info) == expected
+
+
+@pytest.mark.parametrize(
+    ("info", "expected"),
+    [
+        ({"Controller": "Evolution 2.0, Air Cooled"}, "Generac"),
+        ({"Controller": "Nexus, Air Cooled"}, "Generac"),
+        ({"Controller": "H-100 Controller, PM-DCP Release 4.2A1, HW00"}, "Generac"),
+        ({"Controller": "Power Zone 410 Controller"}, "Generac"),
+        ({"Controller": "Evolution Liquid Cooled (Custom Controller)"}, "Generac"),
+        ({"Controller": "Briggs & Stratton GC-1032 Controller"}, "Briggs & Stratton"),
+        ({"Controller": "Kohler RDC2"}, "Kohler"),
+        ({"Controller": "Kohler APM603"}, "Kohler"),
+        ({"Controller": "Cummins PCC1302"}, "Cummins"),
+        ({"Controller": "ComAp Controller"}, "ComAp"),
+        ({"Controller": "DeepSea Controller"}, "Deep Sea Electronics"),
+        ({"Controller": "Basler DGC-2020HD"}, "Basler Electric"),
+        ({"Controller": "SmartGen HGM40x0 Controller Model 21"}, "SmartGen"),
+        ({"Controller": "MEBAY DC-42 Controller"}, "MEBAY"),
+        # the model when the controller name says nothing
+        ({"Controller": "Custom Controller", "model": "Generac 22kW"}, "Generac"),
+        # an unknown maker is left out, not guessed
+        ({"Controller": "Custom Controller"}, None),
+        ({}, None),
+    ],
+)
+def test_manufacturer_from_info(info: dict, expected: str | None) -> None:
+    """The device's manufacturer comes from the controller name."""
+    assert manufacturer_from_info(info) == expected
 
 
 async def test_device_links_to_web_interface(
