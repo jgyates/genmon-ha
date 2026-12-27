@@ -18,12 +18,14 @@
   "Sensors": [],
   "SetGenTime": true,
   "UtilityVoltage": false,
+  "WebHTTPS": false,
+  "WebPort": 8000,
   "WriteQuietMode": false,
   "buttons": [],
-  "code_hash": "8e5c94a",
+  "code_hash": "32edc32",
   "fueltype": "Natural Gas",
   "import_config_file": null,
-  "install": "2026-11-23 13:59:16.524725",
+  "install": "2026-12-26 22:16:27.361062",
   "model": "Generac H-100 Industrial Generator",
   "nominalKW": "35",
   "nominalRPM": "1800",
@@ -398,6 +400,7 @@
       "units": "%"
     }
   ],
-  "version": "2.0.4",
+  "use24hourtime": false,
+  "version": "2.0.7",
   "zone": "EDT"
 }

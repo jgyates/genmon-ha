@@ -18,12 +18,14 @@
   "Sensors": [],
   "SetGenTime": true,
   "UtilityVoltage": false,
+  "WebHTTPS": false,
+  "WebPort": 8000,
   "WriteQuietMode": true,
   "buttons": [],
-  "code_hash": "c14b698",
+  "code_hash": "32edc32",
   "fueltype": "Natural Gas",
   "import_config_file": null,
-  "install": "2026-11-23 15:54:29.365535",
+  "install": "2026-12-26 22:16:26.648067",
   "model": "Generac Power Zone Industrial Generator",
   "nominalKW": "500",
   "nominalRPM": "1800",
@@ -400,6 +402,7 @@
       "units": "%"
     }
   ],
-  "version": "2.0.4",
+  "use24hourtime": false,
+  "version": "2.0.7",
   "zone": "EDT"
 }

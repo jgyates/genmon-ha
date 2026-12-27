@@ -136,6 +136,18 @@
       "weather": false
     },
     {
+      "device_class": "frequency",
+      "enabled_default": true,
+      "entity_id": "frequency",
+      "icon": "mdi:sine-wave",
+      "monitor_stats": false,
+      "name": "Output Frequency",
+      "path": "Status/Engine/Frequency",
+      "state_class": "measurement",
+      "unit": "Hz",
+      "weather": false
+    },
+    {
       "enabled_default": true,
       "entity_id": "outage_status",
       "icon": "mdi:power-plug-off",

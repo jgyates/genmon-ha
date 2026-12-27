@@ -21,6 +21,8 @@
   "Sensors": [],
   "SetGenTime": true,
   "UtilityVoltage": true,
+  "WebHTTPS": false,
+  "WebPort": 8000,
   "WriteQuietMode": false,
   "buttons": [
     {
@@ -153,10 +155,10 @@
       "title": "Cool Down Time"
     }
   ],
-  "code_hash": "c14b698",
+  "code_hash": "32edc32",
   "fueltype": "Propane",
   "import_config_file": null,
-  "install": "2026-11-23 15:54:10.554208",
+  "install": "2026-12-26 22:16:25.950367",
   "model": "G0070432",
   "nominalKW": "28",
   "nominalRPM": "3600",
@@ -519,6 +521,47 @@
       "units": "kW"
     },
     {
+      "colorzones": [
+        {
+          "max": 27,
+          "min": 0,
+          "strokeStyle": "#30B32D"
+        },
+        {
+          "max": 30,
+          "min": 27,
+          "strokeStyle": "#FFDD00"
+        },
+        {
+          "max": 100,
+          "min": 30,
+          "strokeStyle": "#F03E3E"
+        }
+      ],
+      "default-size": 2,
+      "divisions": 10,
+      "labels": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "maximum": 100,
+      "minimum": 0,
+      "subdivisions": 10,
+      "subtype": "loadbalance",
+      "title": "Load Imbalance",
+      "type": "gauge",
+      "units": "%"
+    },
+    {
       "colorzones": null,
       "default-size": 2,
       "divisions": null,
@@ -532,6 +575,7 @@
       "units": ""
     }
   ],
-  "version": "2.0.4",
+  "use24hourtime": false,
+  "version": "2.0.7",
   "zone": "EDT"
 }

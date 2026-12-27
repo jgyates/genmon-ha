@@ -568,18 +568,19 @@
       "path": "Maintenance/Maintenance Due"
     },
     {
+      "device_class": "frequency",
       "dynamic": true,
       "entity_id": "maintenance_nominal_frequency",
       "name": "Nominal Frequency",
       "path": "Maintenance/Nominal Frequency",
-      "state_class": "measurement"
+      "state_class": "measurement",
+      "unit": "Hz"
     },
     {
       "dynamic": true,
       "entity_id": "maintenance_phase",
       "name": "Phase",
-      "path": "Maintenance/Phase",
-      "state_class": "measurement"
+      "path": "Maintenance/Phase"
     },
     {
       "dynamic": true,
@@ -674,12 +675,6 @@
       "path": "Outage/Utility Voltage Maximum",
       "state_class": "measurement",
       "unit": "V"
-    },
-    {
-      "dynamic": true,
-      "entity_id": "outage_outage_log",
-      "name": "Outage Log",
-      "path": "Outage/Outage Log"
     },
     {
       "dynamic": true,

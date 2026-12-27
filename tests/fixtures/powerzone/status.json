@@ -93,7 +93,7 @@
     },
     "Monitor": {
       "Communication Stats": {
-        "Average Transaction Time": "0.0120 sec",
+        "Average Transaction Time": "0.0119 sec",
         "CRC Errors": "0 ",
         "CRC Percent Errors": "0.00%",
         "Comm Restarts": "0",
@@ -101,27 +101,27 @@
         "Invalid Data": 0,
         "Modbus Exceptions": 0,
         "Modbus Transport": "TCP",
-        "Packet Count": "M: 664, S: 663",
-        "Packets Per Second": "159.94",
+        "Packet Count": "M: 687, S: 686",
+        "Packets Per Second": "165.37",
         "Sync Errors": 0,
         "Timeout Percent Errors": "0.00%",
         "Validation Errors": 0
       },
       "Generator Monitor Stats": {
-        "Generator Monitor Version": "2.0.4",
+        "Generator Monitor Version": "2.0.7",
         "Monitor Health": "OK",
-        "Power log file size": "0.00 MB of 15.00 MB",
+        "Power log file size": "0.00 MB of 5.00 MB",
         "Run time": "Generator Monitor running for 0:00:08.",
         "Update Available": "No",
         "Update Version": ""
       },
       "Platform Stats": {
         "Architecture": "64",
-        "OS Release": "27.2.0",
-        "OS Version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+        "OS Release": "27.3.0",
+        "OS Version": "Darwin Kernel Version 27.3.0: Sat Nov 14 17:11:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6000",
         "Platform": "Darwin",
         "Processor": "arm",
-        "System Time": "Monday November 23, 2026 15:54:37"
+        "System Time": "Saturday December 26, 2026 22:16:34"
       }
     },
     "Outage": {
@@ -256,12 +256,16 @@
       "Line State": [],
       "Time": {
         "Generator Time": "Saturday October 18, 2024 09:44:21",
-        "Monitor Time": "Monday November 23, 2026 15:54:37"
+        "Monitor Time": "Saturday December 26, 2026 22:16:34"
       }
     },
     "gui_status": {
       "AltDateformat": false,
       "BatteryVoltage": "25.67 V",
+      "DateISO": {
+        "GeneratorTime": "2024-10-18T09:44:21",
+        "MonitorTime": "2026-12-26T22:16:34"
+      },
       "ExerciseInfo": {
         "Day": "Monday",
         "Enabled": false,
@@ -272,15 +276,15 @@
         "QuietMode": "Off"
       },
       "Frequency": "0.00 Hz",
-      "MonitorTime": "11/23/2026 15:54",
+      "MonitorTime": "12/26/2026 22:16",
       "OutputVoltage": "0 V",
       "PlatformStats": {
         "Architecture": "64",
-        "OS Release": "27.2.0",
-        "OS Version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+        "OS Release": "27.3.0",
+        "OS Version": "Darwin Kernel Version 27.3.0: Sat Nov 14 17:11:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6000",
         "Platform": "Darwin",
         "Processor": "arm",
-        "System Time": "Monday November 23, 2026 15:54:37"
+        "System Time": "Saturday December 26, 2026 22:16:34"
       },
       "RPM": "0",
       "RunHours": "50.70",
@@ -299,7 +303,7 @@
         "type": "gauge",
         "value": "0"
       },
-      "version": "2.0.4"
+      "version": "2.0.7"
     }
   },
   "values": {
@@ -366,7 +370,7 @@
     "Maintenance/Regulator Settings/Volts Per Hz": "0",
     "Maintenance/Regulator Settings/kW Demand": "0 kW",
     "Maintenance/Service/Total Run Hours": "50.70",
-    "Monitor/Communication Stats/Average Transaction Time": "0.0120 sec",
+    "Monitor/Communication Stats/Average Transaction Time": "0.0119 sec",
     "Monitor/Communication Stats/CRC Errors": "0 ",
     "Monitor/Communication Stats/CRC Percent Errors": "0.00%",
     "Monitor/Communication Stats/Comm Restarts": "0",
@@ -374,23 +378,23 @@
     "Monitor/Communication Stats/Invalid Data": 0,
     "Monitor/Communication Stats/Modbus Exceptions": 0,
     "Monitor/Communication Stats/Modbus Transport": "TCP",
-    "Monitor/Communication Stats/Packet Count": "M: 664, S: 663",
-    "Monitor/Communication Stats/Packets Per Second": "159.94",
+    "Monitor/Communication Stats/Packet Count": "M: 687, S: 686",
+    "Monitor/Communication Stats/Packets Per Second": "165.37",
     "Monitor/Communication Stats/Sync Errors": 0,
     "Monitor/Communication Stats/Timeout Percent Errors": "0.00%",
     "Monitor/Communication Stats/Validation Errors": 0,
-    "Monitor/Generator Monitor Stats/Generator Monitor Version": "2.0.4",
+    "Monitor/Generator Monitor Stats/Generator Monitor Version": "2.0.7",
     "Monitor/Generator Monitor Stats/Monitor Health": "OK",
-    "Monitor/Generator Monitor Stats/Power log file size": "0.00 MB of 15.00 MB",
+    "Monitor/Generator Monitor Stats/Power log file size": "0.00 MB of 5.00 MB",
     "Monitor/Generator Monitor Stats/Run time": "Generator Monitor running for 0:00:08.",
     "Monitor/Generator Monitor Stats/Update Available": "No",
     "Monitor/Generator Monitor Stats/Update Version": "",
     "Monitor/Platform Stats/Architecture": "64",
-    "Monitor/Platform Stats/OS Release": "27.2.0",
-    "Monitor/Platform Stats/OS Version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "Monitor/Platform Stats/OS Release": "27.3.0",
+    "Monitor/Platform Stats/OS Version": "Darwin Kernel Version 27.3.0: Sat Nov 14 17:11:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6000",
     "Monitor/Platform Stats/Platform": "Darwin",
     "Monitor/Platform Stats/Processor": "arm",
-    "Monitor/Platform Stats/System Time": "Monday November 23, 2026 15:54:37",
+    "Monitor/Platform Stats/System Time": "Saturday December 26, 2026 22:16:34",
     "Outage/Status": "Not Supported",
     "Outage/System In Outage": "No",
     "Status/Battery/Battery Charger Current": "0.04 A",
@@ -421,9 +425,11 @@
     "Status/Engine/Voltage B-C": "0.0 V",
     "Status/Engine/Voltage C-A": "0.0 V",
     "Status/Time/Generator Time": "Saturday October 18, 2024 09:44:21",
-    "Status/Time/Monitor Time": "Monday November 23, 2026 15:54:37",
+    "Status/Time/Monitor Time": "Saturday December 26, 2026 22:16:34",
     "gui_status/AltDateformat": false,
     "gui_status/BatteryVoltage": "25.67 V",
+    "gui_status/DateISO/GeneratorTime": "2024-10-18T09:44:21",
+    "gui_status/DateISO/MonitorTime": "2026-12-26T22:16:34",
     "gui_status/ExerciseInfo/Day": "Monday",
     "gui_status/ExerciseInfo/Enabled": false,
     "gui_status/ExerciseInfo/EnhancedExerciseMode": false,
@@ -432,14 +438,14 @@
     "gui_status/ExerciseInfo/Minute": "00",
     "gui_status/ExerciseInfo/QuietMode": "Off",
     "gui_status/Frequency": "0.00 Hz",
-    "gui_status/MonitorTime": "11/23/2026 15:54",
+    "gui_status/MonitorTime": "12/26/2026 22:16",
     "gui_status/OutputVoltage": "0 V",
     "gui_status/PlatformStats/Architecture": "64",
-    "gui_status/PlatformStats/OS Release": "27.2.0",
-    "gui_status/PlatformStats/OS Version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "gui_status/PlatformStats/OS Release": "27.3.0",
+    "gui_status/PlatformStats/OS Version": "Darwin Kernel Version 27.3.0: Sat Nov 14 17:11:08 PST 2026; root:xnu-13432.61.2~6/RELEASE_ARM64_T6000",
     "gui_status/PlatformStats/Platform": "Darwin",
     "gui_status/PlatformStats/Processor": "arm",
-    "gui_status/PlatformStats/System Time": "Monday November 23, 2026 15:54:37",
+    "gui_status/PlatformStats/System Time": "Saturday December 26, 2026 22:16:34",
     "gui_status/RPM": "0",
     "gui_status/RunHours": "50.70",
     "gui_status/SystemHealth": "OK",
@@ -451,6 +457,6 @@
     "gui_status/kwOutput": "0.00 kW",
     "gui_status/switchstate": "Auto",
     "gui_status/tiles": "0",
-    "gui_status/version": "2.0.4"
+    "gui_status/version": "2.0.7"
   }
 }

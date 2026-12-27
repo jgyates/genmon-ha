@@ -1,6 +1,7 @@
 """Test Genmon software update reporting."""
 from __future__ import annotations
 
+import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from homeassistant.components.update import ATTR_INSTALLED_VERSION, ATTR_LATEST_VERSION
@@ -25,6 +26,15 @@ from .conftest import (
     poll,
     push_state,
 )
+
+
+@pytest.fixture
+def mock_api(mock_api: FakeGenmonApi) -> FakeGenmonApi:
+    """The fake API with genmon 2.0.4 installed, whatever version the capture is from."""
+    mock_api.info["version"] = "2.0.4"
+    mock_api.state["gui_status"]["version"] = "2.0.4"
+    mock_api.state["Monitor"]["Generator Monitor Stats"]["Generator Monitor Version"] = "2.0.4"
+    return mock_api
 
 
 async def test_software_update(

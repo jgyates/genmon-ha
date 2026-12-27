@@ -290,6 +290,18 @@
       "weather": false
     },
     {
+      "device_class": "frequency",
+      "enabled_default": true,
+      "entity_id": "frequency",
+      "icon": "mdi:sine-wave",
+      "monitor_stats": false,
+      "name": "Output Frequency",
+      "path": "Status/Engine/Frequency",
+      "state_class": "measurement",
+      "unit": "Hz",
+      "weather": false
+    },
+    {
       "device_class": "energy",
       "enabled_default": true,
       "entity_id": "kwh_30days",
@@ -514,18 +526,6 @@
       "weather": false
     },
     {
-      "device_class": "frequency",
-      "enabled_default": true,
-      "entity_id": "frequency",
-      "icon": "mdi:sine-wave",
-      "monitor_stats": false,
-      "name": "Output Frequency",
-      "path": "Status/Engine/Frequency",
-      "state_class": "measurement",
-      "unit": "Hz",
-      "weather": false
-    },
-    {
       "device_class": "voltage",
       "enabled_default": true,
       "entity_id": "output_voltage",
@@ -589,7 +589,7 @@
       "entity_id": "utility_voltage_max",
       "icon": "mdi:arrow-up-bold",
       "monitor_stats": false,
-      "name": "Utility Voltage Max",
+      "name": "Utility Voltage Maximum",
       "path": "Status/Line/Utility Max Voltage",
       "state_class": "measurement",
       "unit": "V",
@@ -601,7 +601,7 @@
       "entity_id": "utility_voltage_min",
       "icon": "mdi:arrow-down-bold",
       "monitor_stats": false,
-      "name": "Utility Voltage Min",
+      "name": "Utility Voltage Minimum",
       "path": "Status/Line/Utility Min Voltage",
       "state_class": "measurement",
       "unit": "V",
@@ -913,34 +913,10 @@
       "path": "Maintenance/Service/Firmware Version"
     },
     {
-      "device_class": "voltage",
-      "dynamic": true,
-      "entity_id": "outage_utility_voltage_minimum",
-      "name": "Utility Voltage Minimum",
-      "path": "Outage/Utility Voltage Minimum",
-      "state_class": "measurement",
-      "unit": "V"
-    },
-    {
-      "device_class": "voltage",
-      "dynamic": true,
-      "entity_id": "outage_utility_voltage_maximum",
-      "name": "Utility Voltage Maximum",
-      "path": "Outage/Utility Voltage Maximum",
-      "state_class": "measurement",
-      "unit": "V"
-    },
-    {
       "dynamic": true,
       "entity_id": "outage_warm_up_delay",
       "name": "Warm-up Delay",
       "path": "Outage/Warm-up Delay"
-    },
-    {
-      "dynamic": true,
-      "entity_id": "outage_outage_log",
-      "name": "Outage Log",
-      "path": "Outage/Outage Log"
     },
     {
       "dynamic": true,

@@ -19,12 +19,14 @@
   "Sensors": [],
   "SetGenTime": false,
   "UtilityVoltage": false,
+  "WebHTTPS": false,
+  "WebPort": 8000,
   "WriteQuietMode": false,
   "buttons": [],
-  "code_hash": "8e5c94a",
+  "code_hash": "32edc32",
   "fueltype": "Diesel",
   "import_config_file": "Kohler_APM603.json",
-  "install": "2026-11-23 13:59:54.296350",
+  "install": "2026-12-26 22:16:28.777933",
   "model": "Kohler APM603",
   "nominalKW": "300",
   "nominalRPM": 1800,
@@ -324,6 +326,7 @@
       "units": "kW"
     }
   ],
-  "version": "2.0.4",
+  "use24hourtime": false,
+  "version": "2.0.7",
   "zone": "EDT"
 }

@@ -19,6 +19,8 @@
   "Sensors": [],
   "SetGenTime": false,
   "UtilityVoltage": false,
+  "WebHTTPS": false,
+  "WebPort": 8000,
   "WriteQuietMode": false,
   "buttons": [
     {
@@ -142,10 +144,10 @@
       "title": "Mains Switch Open and Closing "
     }
   ],
-  "code_hash": "8e5c94a",
+  "code_hash": "32edc32",
   "fueltype": "Propane",
   "import_config_file": "MEBAY_DCxx.json",
-  "install": "2026-11-23 13:59:35.408942",
+  "install": "2026-12-26 22:16:28.076365",
   "model": "MEBAY DCxx Controller",
   "nominalKW": "13",
   "nominalRPM": 3600,
@@ -388,6 +390,7 @@
       "units": "kW"
     }
   ],
-  "version": "2.0.4",
+  "use24hourtime": false,
+  "version": "2.0.7",
   "zone": "EDT"
 }
