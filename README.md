@@ -1,14 +1,14 @@
 # Genmon Generator Monitor — Home Assistant Integration
 
-A native Home Assistant custom component for monitoring and controlling Generac generators via [genmon](https://github.com/jgyates/genmon).
+A native Home Assistant custom component for monitoring and controlling standby generators via [genmon](https://github.com/jgyates/genmon). It works with the controllers genmon supports, from Generac, Kohler, Cummins, Briggs & Stratton and others (see [Supported generators](#supported-generators)).
 
 This integration communicates with the **genhalink** addon running on your genmon instance, providing real-time generator data through a REST + WebSocket API. It works alongside the existing MQTT-based integration — users can choose whichever fits their setup.
 
 ## Features
 
 - **60+ sensors**: Battery voltage, RPM, output power, fuel level, run hours, weather, and more
-- **8 binary sensors**: Outage detection, generator running, alarm active, utility present, etc.
-- **5 control buttons**: Start, Stop, Start Transfer, Start Exercise, Set Time
+- **Up to 8 binary sensors**: Outage detection, generator running, alarm active, utility present, etc.
+- **Control buttons**: Start, Stop, Start Transfer, Start Exercise, Set Time, and buttons the controller defines
 - **Quiet mode switch**: Toggle quiet mode for liquid-cooled Evolution controllers
 - **Exercise scheduling**: Select day/frequency and set hour/minute via HA UI
 - **Automatic discovery**: Zeroconf/mDNS finds your generator on the network
@@ -17,9 +17,26 @@ This integration communicates with the **genhalink** addon running on your genmo
 - **Diagnostics**: Built-in diagnostics download for troubleshooting
 - **Multi-instance**: Supports multiple generators
 
+What is available depends on the controller, see below.
+
+## Supported generators
+
+The integration shows what genmon reads, so it works with every controller genmon supports. The sensors are created from what your controller reports. The controls differ:
+
+| Controller | Controls in Home Assistant |
+|------------|----------------------------|
+| Generac Evolution and Nexus (also sold by Honeywell and Eaton) | Start, stop, transfer, exercise, exercise schedule, set time |
+| Generac Power Zone 200 | Exercise schedule, set time, and buttons the controller defines (stop, exercise, start and transfer) |
+| Generac H-100, G-Panel and Power Zone Pro (industrial) | Start and stop; set time on Power Zone Pro |
+| Briggs & Stratton GC-1031/GC-1032, ComAp, Deep Sea Electronics, Basler DGC-2020HD, MEBAY, SmartGen HGM40x0, Generac Power Zone 410 | Buttons the controller defines, which differ per controller (e.g. start, stop, auto or manual mode) |
+| Kohler APM402 and APM603, Cummins PCC1302 | None, monitoring only |
+| Kohler (Rehlko) RDC2 (beta, needs genmon 2.0.7 or later) | None, monitoring only |
+
+See the [genmon README](https://github.com/jgyates/genmon#readme) for the full list of controllers and how to set up each one.
+
 ## Requirements
 
-- **genmon** running on a Raspberry Pi (or similar) connected to your Generac generator
+- **genmon** running on a Raspberry Pi (or similar) connected to your generator's controller (see [Supported generators](#supported-generators))
 - **genhalink addon** enabled in genmon (see setup below)
 - **Home Assistant** 2024.11.0 or later
 
@@ -141,6 +158,8 @@ An active controller alarm appears automatically under **Notifications** (the be
 Manual dismissal survives Home Assistant restarts. Home Assistant posts again when Genmon reports a different alarm message or the same alarm clears and returns. If Home Assistant loses its connection to Genmon, it keeps the current notification until it receives fresh alarm status.
 
 ### Controls
+Which of these you get depends on the controller, see [Supported generators](#supported-generators).
+
 | Entity | Type | Description |
 |--------|------|-------------|
 | Start / Stop | Button | Remote start/stop generator |
@@ -182,7 +201,7 @@ Both integrations work independently. You can use either or both simultaneously.
 - The current key is in genmon Add-Ons → Home Assistant Integration (Native)
 
 ### Missing entities
-- Some entities are controller-specific (Evolution, Nexus, H-100, PowerZone)
+- Some entities and controls only exist for some controllers, see [Supported generators](#supported-generators)
 - Check the genhalink settings in genmon (Add-Ons → Home Assistant Integration (Native)): **Include Monitor Stats**, **Include Weather** and **Excluded Data Paths**
 - Dynamic sensors appear after the first data poll
 
